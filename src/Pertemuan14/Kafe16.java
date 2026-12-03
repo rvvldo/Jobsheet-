@@ -19,5 +19,6 @@ public class Kafe16 {
     
     public static void main(String[] args) {
         menu();
+        jumlahMenu();
     }
 }
