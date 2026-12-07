@@ -47,6 +47,7 @@ public class Kafe16 {
 
     public static void main(String[] args) {
         Scanner aldo = new Scanner(System.in);
+        
         boolean isMember = true;
         Menu("Andi", isMember);
 
