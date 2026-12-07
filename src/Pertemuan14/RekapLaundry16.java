@@ -16,17 +16,17 @@ public class RekapLaundry16 {
 
     public static void tampilTabel(int[][] data, String[] layanan, int[] harga, String[] hari) {
         System.out.println("\n============================== REKAP BERAT CUCIAN (KG) ==============================");
-        System.out.printf("%-15s %-12s", "Layanan", "Harga/kg");
+        System.out.printf("%-18s %-12s", "Layanan", "Harga/kg");
         for (String h : hari) {
-            System.out.printf("%-10s", h);
+            System.out.printf("%-12s", h);
         }
         System.out.println();
         System.out.println("---------------------------------------------------------------------------------------");
 
         for (int i = 0; i < data.length; i++) {
-            System.out.printf("%-15s Rp%-10d", layanan[i], harga[i]);
+            System.out.printf("%-18s Rp%-10d", layanan[i], harga[i]);
             for (int j = 0; j < data[i].length; j++) {
-                System.out.printf("%-10d", data[i][j]);
+                System.out.printf("%-12d", data[i][j]);
             }
             System.out.println();
         }
@@ -74,22 +74,40 @@ public class RekapLaundry16 {
 
     public static void tampilPendapatan(int[][] data, String[] layanan, int[] harga) {
         int totalPendapatanSemua = 0;
-        System.out.println("\n===== PENDAPATAN PER LAYANAN (6 HARI) =====");
+        System.out.println("\n===== PENDAPATAN PER LAYANAN (" + data[0].length + " HARI) =====");
         for (int i = 0; i < data.length; i++) {
             int beratLayanan = totalPerLayanan(data, i);
             int pendapatan = beratLayanan * harga[i];
             totalPendapatanSemua += pendapatan;
-            System.out.printf("%-15s : %3d kg x Rp%-6d = Rp%d%n", layanan[i], beratLayanan, harga[i], pendapatan);
+            System.out.printf("%-18s : %3d kg x Rp%-6d = Rp%d%n", layanan[i], beratLayanan, harga[i], pendapatan);
         }
-        System.out.println("---------------------------------------------");
+        System.out.println("--------------------------------------------------");
         System.out.println("Total Pendapatan Keseluruhan : Rp" + totalPendapatanSemua);
     }
 
     public static void main(String[] args) {
-        String[] layanan = {"Cuci Kering", "Cuci Setrika", "Setrika Saja", "Express"};
-        int[] harga = {6000, 8000, 5000, 12000};
-        String[] hari = {"Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"};
-        int[][] data = new int[layanan.length][hari.length];
+        System.out.print("Masukkan jumlah layanan: ");
+        int jmlLayanan = aldo.nextInt();
+        System.out.print("Masukkan jumlah hari   : ");
+        int jmlHari = aldo.nextInt();
+        aldo.nextLine(); 
+
+        String[] layanan = new String[jmlLayanan];
+        int[] harga = new int[jmlLayanan];
+        String[] hari = new String[jmlHari];
+        int[][] data = new int[jmlLayanan][jmlHari];
+
+        for (int j = 0; j < jmlHari; j++) {
+            hari[j] = "Hari ke-" + (j + 1);
+        }
+
+        for (int i = 0; i < jmlLayanan; i++) {
+            System.out.print("\nNama layanan ke-" + (i + 1) + "  : ");
+            layanan[i] = aldo.nextLine();
+            System.out.print("Harga/kg layanan ke-" + (i + 1) + ": ");
+            harga[i] = aldo.nextInt();
+            aldo.nextLine();
+        }
 
         inputData(data, layanan, hari);
         tampilTabel(data, layanan, harga, hari);
