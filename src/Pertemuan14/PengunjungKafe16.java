@@ -1,28 +1,21 @@
 package Pertemuan14;
 
 public class PengunjungKafe16 {
-    static void daftarPengunjung(int nomorMeja, String... namaPengunjung) {
-        System.out.println("Daftar Nama Pengunjung (Meja " + nomorMeja + "):");
+    static void daftarPengunjung(String... namaPengunjung) {
+        System.out.println("Daftar Nama Pengunjung: ");
         for (String nama : namaPengunjung) {
             System.out.println("- " + nama);
         }
     }
 
-    static int hitungTotalBelanja(int... harga) {
-        int total = 0;
-        for (int h : harga) {
-            total += h;
-        }
-        return total;
-    }
 
     public static void main(String[] args) {
-        daftarPengunjung(1, "Ali", "Budi", "Citra");
-        daftarPengunjung(2, "Andi");
-        daftarPengunjung(3, "Doni", "Eti", "Fahmi", "Galih");
+        daftarPengunjung( "Ali", "Budi", "Citra");
+        daftarPengunjung( "Andi");
+        daftarPengunjung( "Doni", "Eti", "Fahmi", "Galih");
 
-        System.out.println("\nTotal Belanja (1 item) : Rp" + hitungTotalBelanja(15000));
-        System.out.println("Total Belanja (3 item) : Rp" + hitungTotalBelanja(15000, 20000, 12000));
-        System.out.println("Total Belanja (5 item) : Rp" + hitungTotalBelanja(15000, 20000, 22000, 10000, 18000));
+        String[] tamu = {"Ali", "Budi", "Citra"};
+        daftarPengunjung(tamu);
+
     }
 };
