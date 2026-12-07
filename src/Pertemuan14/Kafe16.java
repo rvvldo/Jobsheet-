@@ -2,15 +2,11 @@ package Pertemuan14;
 import java.util.Scanner;
 
 public class Kafe16 {
-    public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) {
+    public static void Menu(String namaPelanggan, boolean isMember) {
         System.out.println("Selamat datang, " + namaPelanggan + "!");
 
         if (isMember) {
             System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
-        }
-
-        if (jamKunjung >= 14 && jamKunjung <= 16) {
-            System.out.println("Happy Hour! Diskon 20% untuk semua minuman");
         }
 
         System.out.println("===== MENU RESTO KAFE =====");
@@ -24,17 +20,24 @@ public class Kafe16 {
         System.out.println("Silakan pilih menu yang Anda inginkan.");
     }
 
+    public static int hitungTotalHarga16(int pilihanMenu, int banyakItem) {
+        int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
+
+        int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
+        return hargaTotal;
+    };
+
     public static void main(String[] args) {
         Scanner aldo = new Scanner(System.in);
+        Menu("Andi", true);
 
-        System.out.print("Masukkan nama pelanggan: ");
-        String nama = aldo.nextLine();
-        System.out.print("Apakah member? (y/n): ");
-        boolean member = aldo.nextLine().equalsIgnoreCase("y");
-        System.out.print("Masukkan jam kunjung (0-23): ");
-        int jam = aldo.nextInt();
+        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
+        int pilihanMenu = aldo.nextInt();
+        System.out.println("Masukkan jumlah item yang ingin dipesan: ");
+        int banyakItem = aldo.nextInt();
 
-        System.out.println();
-        Menu(nama, member, jam);
+        int totalBayar = hitungTotalHarga16(pilihanMenu, banyakItem);
+
+        System.out.println("Total harga untuk pesanan Anda: Rp " + totalBayar);
     }
 }
